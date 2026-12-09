@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/provider";
 import { fmtNum } from "@/lib/format";
 import type { CalcResult } from "@/lib/types";
 import { Card } from "@/components/ui/card";
 import { Gauge } from "@/components/molecules/gauge";
+import { topSlabIndex } from "@/components/atoms/rate-chip";
 
 export function StrataChart({
   result,
@@ -16,12 +18,13 @@ export function StrataChart({
 }) {
   const { t } = useI18n();
   const maxAmount = Math.max(...result.taxBySlabs.map((s) => s.amount), 1);
+  const top = topSlabIndex(result.taxBySlabs);
 
-  // Bars grow from 0 to their target height on each calculation (CSS handles the easing).
+  // Bars grow from the baseline on each calculation (scaleY, so no layout animation).
   const [grown, setGrown] = useState(false);
   useEffect(() => {
     setGrown(false);
-    const id = requestAnimationFrame(() => setGrown(true));
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => setGrown(true)));
     return () => cancelAnimationFrame(id);
   }, [trigger]);
 
@@ -34,22 +37,20 @@ export function StrataChart({
       <p className="strata-note">{t("str.note")}</p>
       <div className="strata-grid">
         {result.taxBySlabs.map((slab) => {
-          const heightPct =
-            slab.amount > 0 ? Math.max(2, (slab.amount / maxAmount) * 100) : 2;
+          const heightPct = slab.amount > 0 ? Math.max(2, (slab.amount / maxAmount) * 100) : 0;
           return (
             <div
               key={slab.i}
-              className={`stratum${slab.amount === 0 ? " is-empty" : ""}`}
-              data-rate={slab.rate}
+              className={cn("stratum", slab.amount === 0 && "is-empty", slab.i === top && "is-top")}
             >
-              <div className="stratum-rate">{slab.rate}%</div>
-              <div
-                className="stratum-bar"
-                style={{ height: grown ? `${heightPct}%` : "0%" }}
-              />
-              <div className="stratum-amount">
-                {slab.amount > 0 ? fmtNum(slab.amount) : "—"}
+              <div className="stratum-track">
+                <div
+                  className="stratum-bar"
+                  style={{ height: `${heightPct}%`, transform: `scaleY(${grown ? 1 : 0})` }}
+                />
               </div>
+              <div className="stratum-rate">{slab.rate}%</div>
+              <div className="stratum-amount">{slab.amount > 0 ? fmtNum(slab.amount) : "—"}</div>
             </div>
           );
         })}

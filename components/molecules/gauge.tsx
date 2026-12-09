@@ -11,15 +11,14 @@ interface GaugeProps {
   trigger?: number | string;
 }
 
-// Effective-rate gauge: the fill/marker grow from 0 via CSS transition; the percent counts up.
+// Effective-rate gauge: fill and marker move with transforms only; the percent counts up.
 export function Gauge({ label, value, trigger }: GaugeProps) {
   const pct = Math.min(value, 100);
-  const [width, setWidth] = useState(0);
+  const [shown, setShown] = useState(0);
 
   useEffect(() => {
-    // Start at 0, then animate to the target on the next frame (matches the original rAF).
-    setWidth(0);
-    const id = requestAnimationFrame(() => setWidth(pct));
+    setShown(0);
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => setShown(pct)));
     return () => cancelAnimationFrame(id);
   }, [pct, trigger]);
 
@@ -27,14 +26,16 @@ export function Gauge({ label, value, trigger }: GaugeProps) {
     <div className="gauge">
       <span className="gauge-label">{label}</span>
       <div className="gauge-track">
-        <div className="gauge-fill" style={{ width: `${width}%` }} />
-        <div className="gauge-marker" style={{ left: `${width}%` }} />
+        <div className="gauge-fill" style={{ transform: `scaleX(${shown / 100})` }} />
+        <div className="gauge-rail" style={{ transform: `translateX(${shown}%)` }}>
+          <div className="gauge-marker" />
+        </div>
       </div>
       <AnimatedNumber
         className="gauge-percent"
         value={value}
         trigger={trigger}
-        durationMs={1200}
+        durationMs={900}
         format={(n) => `${n.toFixed(2)}%`}
       />
     </div>

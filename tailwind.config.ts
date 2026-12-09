@@ -11,7 +11,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["var(--font-sans)", "var(--font-deva)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
         // Brand design tokens (ported from the original :root)
@@ -53,12 +54,12 @@ const config: Config = {
       },
       keyframes: {
         rise: {
-          from: { opacity: "0", transform: "translateY(12px)" },
+          from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
       },
       animation: {
-        rise: "rise 0.5s forwards cubic-bezier(0.2,0.7,0.2,1)",
+        rise: "rise 0.4s both cubic-bezier(0.22,1,0.36,1)",
       },
     },
   },

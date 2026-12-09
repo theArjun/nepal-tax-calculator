@@ -18,7 +18,7 @@ export function TaxOptimization({
   const npr = (n: number) => fmtNpr(n, lang);
 
   return (
-    <Card className="opt-card" style={{ marginBottom: "1.5rem" }}>
+    <Card className="opt-card stack">
       <div className="subhead">
         <h3>{t("opt.title")}</h3>
         <span className="meta">{t(`opt.${opt.statusKey}` as I18nKey)}</span>
@@ -85,7 +85,7 @@ export function TaxOptimization({
                 <td className="num">{npr(opt.taxWith)}</td>
                 <td className="num">{npr(opt.taxWith / 12)}</td>
               </tr>
-              <tr className="highlight">
+              <tr className="total">
                 <td>{t("opt.take")}</td>
                 <td className="num">{npr(opt.cashYear)}</td>
                 <td className="num">{npr(opt.cashYear / 12)}</td>

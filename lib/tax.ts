@@ -343,10 +343,10 @@ function buildComparison(
     bannerKey = "same";
   } else if (d > 0) {
     bannerKey = "less";
-    bannerVars = { amt: fmtNpr(d, lang), pct: pct.toFixed(1) };
+    bannerVars = { amt: fmtNpr(d, lang), pct: pct.toFixed(2) };
   } else {
     bannerKey = "more";
-    bannerVars = { amt: fmtNpr(-d, lang), pct: pct.toFixed(1) };
+    bannerVars = { amt: fmtNpr(-d, lang), pct: pct.toFixed(2) };
   }
   return {
     tax82: a.totalTax,

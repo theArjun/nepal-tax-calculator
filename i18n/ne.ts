@@ -10,7 +10,7 @@ export const ne: Record<I18nKey, string> = {
   "hero.fyPrefix": "आर्थिक वर्ष",
 
   "form.title": "आय विवरण",
-  "form.step": "चरण १ / २",
+  "form.step": "रकम रुपैयाँमा",
   "f.fy": "आर्थिक वर्ष",
   "f.fyHint": "कर दर वर्षअनुसार फरक हुन्छ",
   "f.salary": "तलब",
@@ -31,7 +31,7 @@ export const ne: Record<I18nKey, string> = {
   "f.basicHint": "SSF = यसको ११% तपाईं + २०% कम्पनी",
   "f.cit": "नागरिक लगानी कोष (CIT)",
   "f.citHint": "आयको ⅓ सम्म, बढीमा रु ३,००,००० (SSF भए रु ५,००,०००) कट्टी",
-  "f.citLabel": "अधिकतम कर लाभका लागि CIT मा योगदान गर्नुहोस्",
+  "f.citLabel": "म CIT मा योगदान गर्छु",
   "f.useMax": "अधिकतम प्रयोग",
   "f.insMed": "बीमा र चिकित्सा",
   "f.insMedHint": "वैकल्पिक · कर अझ घटाउँछ",

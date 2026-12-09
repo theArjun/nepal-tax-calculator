@@ -38,7 +38,7 @@ export function BudgetComparison({ cmp }: { cmp: ComparisonResult }) {
   );
 
   return (
-    <Card className="cmp-card" style={{ marginBottom: "1.5rem" }}>
+    <Card className="cmp-card stack">
       <div className="subhead">
         <h3>{t("cmp.title")}</h3>
         <Badge variant="meta">FY 2082-83 vs 2083-84</Badge>

@@ -6,16 +6,17 @@ import type { I18nKey } from "@/i18n/en";
 import type { CalcResult } from "@/lib/types";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { RateChip } from "@/components/atoms/rate-chip";
+import { RateChip, topSlabIndex } from "@/components/atoms/rate-chip";
 import { PrintIcon } from "@/components/atoms/icons";
 
 export function SlabLedger({ result }: { result: CalcResult }) {
   const { t, lang } = useI18n();
   const npr = (n: number) => fmtNpr(n, lang);
   const firstSlab = result.brackets[0].upTo;
+  const top = topSlabIndex(result.taxBySlabs);
 
   return (
-    <Card style={{ marginBottom: "1.5rem" }}>
+    <Card className="stack">
       <div className="subhead">
         <h3>{t("led.title")}</h3>
         <Button
@@ -43,7 +44,7 @@ export function SlabLedger({ result }: { result: CalcResult }) {
               .map((slab) => (
                 <tr key={slab.i}>
                   <td>
-                    <RateChip rate={slab.rate}>{slab.rate}%</RateChip>
+                    <RateChip rate={slab.rate} top={slab.i === top}>{slab.rate}%</RateChip>
                   </td>
                   <td>{t(`slab.${slab.i}` as I18nKey)}</td>
                   <td className="num">{npr(slab.amount)}</td>
@@ -72,7 +73,7 @@ export function SlabLedger({ result }: { result: CalcResult }) {
             ) : null}
           </tbody>
           <tfoot>
-            <tr>
+            <tr className="total">
               <td colSpan={3}>{t("led.total")}</td>
               <td className="num">{npr(result.totalTax)}</td>
             </tr>

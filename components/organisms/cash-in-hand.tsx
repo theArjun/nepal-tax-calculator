@@ -11,7 +11,7 @@ export function CashInHand({ cash }: { cash: CashFlow }) {
   const npr = (n: number) => fmtNpr(n, lang);
 
   const row = (label: string, yearly: number, sign: "" | "−", highlight = false) => (
-    <tr className={highlight ? "highlight" : undefined}>
+    <tr className={highlight ? "total" : undefined}>
       <td>{label}</td>
       <td className="num">
         {sign}
@@ -25,18 +25,18 @@ export function CashInHand({ cash }: { cash: CashFlow }) {
   );
 
   return (
-    <Card style={{ marginBottom: "1.5rem" }}>
+    <Card className="stack">
       <div className="subhead">
         <h3>{t("cih.title")}</h3>
         <span className="meta">{t("cih.meta")}</span>
       </div>
-      <div className="opt-stats">
-        <table className="opt-table">
+      <div className="table-wrap">
+        <table className="ledger-table">
           <thead>
             <tr>
               <th>{t("opt.item")}</th>
-              <th>{t("opt.perMonth")}</th>
-              <th>{t("opt.perYear")}</th>
+              <th className="num">{t("opt.perMonth")}</th>
+              <th className="num">{t("opt.perYear")}</th>
             </tr>
           </thead>
           <tbody>
